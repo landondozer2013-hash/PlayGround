@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101117" />
+  <title>Skating Bros — Push your limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skating Bros home"><span class="brand-mark">SB</span><span class="brand-name">SKATING<br><b>BROS.</b></span></a>
+      <div class="session-pill"><span class="live-dot"></span><span>SESSION 01</span><i></i><span>VENICE PLAZA</span></div>
+      <div class="top-actions"><button class="icon-btn" id="sound-btn" title="Toggle sound" aria-label="Toggle sound">♫</button><button class="icon-btn" id="help-btn" title="Controls" aria-label="Controls">?</button></div>
+    </header>
+
+    <section class="hud-left" aria-label="Session stats">
+      <div class="score-label">SESSION SCORE</div>
+      <div class="score-row"><span id="score">000000</span><span class="score-plus" id="score-pop">+0</span></div>
+      <div class="score-divider"><span id="score-progress"></span></div>
+      <div class="level-line"><span>REP <b id="rep">ROOKIE</b></span><span id="next-rep">NEXT 2,500</span></div>
+      <div class="streak-row"><span class="streak-icon">✳</span><span>BEST STREAK</span><b id="best-streak">0</b></div>
+    </section>
+
+    <section class="trick-card" id="trick-card" aria-live="polite">
+      <div class="trick-kicker"><span class="tiny-star">✦</span> TRICK LOG</div>
+      <div class="trick-name" id="trick-name">READY TO RIDE</div>
+      <div class="trick-meta"><span id="trick-sub">Find your line</span><span class="trick-points" id="trick-points"> </span></div>
+    </section>
+
+    <aside class="right-rail">
+      <button class="shop-button" id="shop-toggle"><span class="shop-icon">▰</span><span>BOARD<br>SHOP</span><span class="shop-count" id="shop-count">1/5</span></button>
+      <div class="board-chip"><span class="board-chip-art" id="board-chip-art"></span><span><small>YOUR DECK</small><b id="active-board">SUNSET RIPPER</b></span><span class="chevron">↗</span></div>
+    </aside>
+
+    <div class="speed-wrap"><div class="speed-readout"><b id="speed">0</b><span>KM/H</span></div><div class="speed-track"><i id="speed-meter"></i></div></div>
+    <div class="bottom-hint"><span class="keyboard-key">W A S D</span><span>MOVE</span><i></i><span class="keyboard-key">SPACE</span><span>OLLIE</span><i></i><span class="keyboard-key">Q / E</span><span>TRICKS</span><i></i><span class="keyboard-key">SHIFT</span><span>PUSH</span></div>
+    <button class="reset-button" id="reset-btn" title="Reset position">↻ <span>RESET</span></button>
+
+    <div class="combo-toast" id="combo-toast"><span>✦</span> LINE SAVED <b id="combo-value">+0</b></div>
+
+    <section class="shop-panel" id="shop-panel" aria-hidden="true">
+      <div class="shop-head"><div><div class="eyebrow">DECK YOURSELF OUT</div><h2>BOARD <em>SHOP</em></h2></div><button id="shop-close" class="close-btn" aria-label="Close shop">×</button></div>
+      <p class="shop-intro">Earn rep in the plaza. Every deck has its own look.</p>
+      <div class="board-list" id="board-list"></div>
+      <div class="shop-footer"><span>YOUR SESSION REP</span><b id="shop-rep">0</b></div>
+    </section>
+
+    <section class="help-panel" id="help-panel" aria-hidden="true">
+      <button id="help-close" class="close-btn" aria-label="Close controls">×</button>
+      <div class="eyebrow">THE BASICS</div><h2>OWN THE <em>PLAZA.</em></h2>
+      <div class="control-list"><div><kbd>W A S D</kbd><span>Steer around the park</span></div><div><kbd>SHIFT</kbd><span>Push for speed</span></div><div><kbd>SPACE</kbd><span>Ollie — hold for extra pop</span></div><div><kbd>Q / E</kbd><span>Kickflip / 360 flip in the air</span></div><div><kbd>↑ + SPACE</kbd><span>Manual — balance your line</span></div><div><kbd>R</kbd><span>Reset to the start</span></div></div>
+      <p class="help-note">Chain tricks before you land to build a bigger combo. Land clean to bank your points.</p>
+    </section>
+
+    <div class="toast" id="toast">PUSH TO GET MOVING <span>↑</span></div>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <div class="touch-pad"><button data-control="left">◀</button><button data-control="right">▶</button></div>
+      <div class="touch-actions"><button data-control="push">PUSH</button><button data-control="ollie">OLLIE</button><button data-control="trick">FLIP</button></div>
+    </div>
+    <div id="loading"><div class="loading-logo">SB</div><span>BUILDING YOUR SPOT...</span></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
